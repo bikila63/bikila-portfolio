@@ -1614,19 +1614,18 @@ td small {
     margin-bottom: 22px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
 }
-.contact-detail strong,
-.contact-detail strong a {
-    color: var(--navy) !important;
+.contact-detail strong a,
+.contact-detail strong a:link,
+.contact-detail strong a:visited {
+    color: #ffffff !important;
+    text-decoration: none !important;
     opacity: 1 !important;
-    visibility: visible !important;
-    display: inline-block;
-    font-size: 15px;
-    font-weight: 700;
-    text-decoration: none;
 }
 
-.contact-detail strong a:hover {
-    color: var(--orange) !important;
+.contact-detail strong a:hover,
+.contact-detail strong a:focus {
+    color: #ffffff !important;
+    text-decoration: none !important;
 }
 
 
