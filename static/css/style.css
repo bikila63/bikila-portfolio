@@ -1627,6 +1627,19 @@ td small {
     color: #ffffff !important;
     text-decoration: none !important;
 }
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.contact-detail span {
+    flex-shrink: 0;
+}
+
+.contact-detail strong {
+    white-space: nowrap;
+}
 
 
 
