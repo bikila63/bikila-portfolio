@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Admin Login | Bikila Diba{% endblock %}
+{% block content %}
+<section class="section admin-section"><div class="auth-card"><span class="eyebrow">PRIVATE AREA</span><h1>Admin sign in</h1><p>Manage your portfolio projects and contact messages.</p><form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Username<input name="username" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" required></label><button class="button button-primary button-full" type="submit">Sign in</button></form><a class="back-link" href="{{ url_for('home') }}">← Back to website</a></div></section>
+{% endblock %}

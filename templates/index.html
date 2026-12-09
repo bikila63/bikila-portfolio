@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Bikila Diba | Data Analyst & BI Developer{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="status-dot"></span> DATA · ANALYTICS · TECHNOLOGY</div>
+      <h1>Turning data into <span class="gradient-text">meaningful</span> decisions.</h1>
+      <p class="hero-lead">I'm <strong>Bikila Alemayehu Diba</strong>, a Data Analyst and BI Developer passionate about building analytical solutions, intelligent dashboards and reliable Python applications.</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="{{ url_for('projects') }}">Explore my work <span>↗</span></a>
+        <a class="button button-outline" href="{{ url_for('contact') }}">Get in touch</a>
+      </div>
+      <div class="hero-meta"><span>Based in {{ profile.location }}</span><span class="meta-divider"></span><span>Open to professional opportunities</span></div>
+    </div>
+    <div class="hero-visual">
+      <div class="visual-glow"></div>
+      <div class="visual-card main-visual-card">
+        <div class="visual-top"><span class="mini-label">ANALYTICS / OVERVIEW</span><span class="visual-dots">•••</span></div>
+        <div class="chart-title">From raw data to insight</div>
+        <div class="chart-bars"><i style="height:36%"></i><i style="height:55%"></i><i style="height:43%"></i><i style="height:72%"></i><i style="height:61%"></i><i style="height:88%"></i><i style="height:76%"></i><i style="height:100%"></i></div>
+        <div class="chart-legend"><span><b class="legend-blue"></b>Data analysis</span><span><b class="legend-orange"></b>Business value</span></div>
+      </div>
+      <div class="floating-chip chip-python"><span>⌘</span> Python</div>
+      <div class="floating-chip chip-sql"><span>▤</span> SQL & BI</div>
+      <div class="visual-caption">Curiosity. Clarity. Impact.</div>
+    </div>
+  </div>
+</section>
+
+<section class="metrics-strip">
+  <div class="container metrics-grid">
+    <div><strong>3.96</strong><span>Graduation CGPA</span></div>
+    <div><strong>01</strong><span>Gold medal achievement</span></div>
+    <div><strong>Data</strong><span>Driven problem solving</span></div>
+    <div><strong>Build</strong><span>Practical solutions</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow">WHAT I DO</span><h2>Connecting technology<br>with business needs.</h2></div><p>I combine analytical thinking and software development to turn complex information into practical outcomes.</p></div>
+    <div class="service-grid">
+      <article class="service-card"><div class="service-icon">▥</div><h3>Data Analytics</h3><p>Explore, clean and interpret data to identify patterns, performance gaps and opportunities.</p><span>SQL · Python · Excel</span></article>
+      <article class="service-card"><div class="service-icon">▦</div><h3>Business Intelligence</h3><p>Build dashboards, data models and reports that help teams monitor performance and make decisions.</p><span>Power BI · Tableau · DAX</span></article>
+      <article class="service-card"><div class="service-icon">⌘</div><h3>Python Development</h3><p>Develop web applications, automate workflows and create data-focused tools with Python.</p><span>Python · Flask · APIs</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow">SELECTED WORK</span><h2>Projects that demonstrate<br>practical thinking.</h2></div><a class="text-link" href="{{ url_for('projects') }}">View all projects ↗</a></div>
+    <div class="project-grid">
+      {% for project in projects %}
+        {% include "_project_card.html" %}
+      {% else %}
+        <div class="empty-state">Project examples will appear here. Sign in to the admin dashboard to add your work.</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-section"><div class="container cta-inner"><div><span class="eyebrow">HAVE A PROJECT IN MIND?</span><h2>Let's turn your next idea<br>into something useful.</h2></div><a class="button button-light" href="{{ url_for('contact') }}">Start a conversation ↗</a></div></section>
+{% endblock %}

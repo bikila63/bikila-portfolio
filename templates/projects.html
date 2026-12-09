@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Projects | Bikila Diba{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="container"><span class="eyebrow">PORTFOLIO</span><h1>Selected projects &<br><span class="gradient-text">practical solutions.</span></h1><p>A selection of analytics, business intelligence and software development work.</p></div></section>
+<section class="section"><div class="container"><div class="project-grid project-grid-all">{% for project in projects %}{% include "_project_card.html" %}{% else %}<div class="empty-state">No projects published yet.</div>{% endfor %}</div></div></section>
+{% endblock %}

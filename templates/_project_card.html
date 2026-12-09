@@ -1,0 +1,17 @@
+<article class="project-card">
+  {% if project.image_url %}
+    <div class="project-image"><img src="{{ project.image_url }}" alt="{{ project.title }}" loading="lazy"></div>
+  {% else %}
+    <div class="project-placeholder"><span>{{ project.category|upper }}</span><div class="placeholder-art">▥</div></div>
+  {% endif %}
+  <div class="project-content">
+    <div class="project-category">{{ project.category }}</div>
+    <h3>{{ project.title }}</h3>
+    <p>{{ project.summary }}</p>
+    <div class="tag-list">{% for tech in project.technologies.split(',') if tech.strip() %}<span>{{ tech.strip() }}</span>{% endfor %}</div>
+    <div class="project-links">
+      {% if project.demo_url %}<a href="{{ project.demo_url }}" target="_blank" rel="noopener">Live demo ↗</a>{% endif %}
+      {% if project.source_url %}<a href="{{ project.source_url }}" target="_blank" rel="noopener">Source code ↗</a>{% endif %}
+    </div>
+  </div>
+</article>

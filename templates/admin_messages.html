@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Messages | Bikila Diba{% endblock %}
+{% block content %}
+<section class="section admin-section"><div class="container"><div class="admin-heading"><div><span class="eyebrow">INBOX</span><h1>Contact messages</h1></div><a class="button button-outline" href="{{ url_for('admin_dashboard') }}">Dashboard</a></div><div class="message-list">{% for msg in messages %}<article class="message-card {% if not msg.is_read %}unread{% endif %}"><div class="message-top"><div><h3>{{ msg.subject }}</h3><p>{{ msg.name }} · <a href="mailto:{{ msg.email }}">{{ msg.email }}</a></p></div><time>{{ msg.created_at.strftime('%d %b %Y, %H:%M') }} UTC</time></div><p class="message-body">{{ msg.message }}</p>{% if not msg.is_read %}<form method="post" action="{{ url_for('message_read', message_id=msg.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="text-link-button" type="submit">Mark as read</button></form>{% endif %}</article>{% else %}<div class="empty-state">No messages yet.</div>{% endfor %}</div></div></section>
+{% endblock %}
