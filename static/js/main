@@ -1,11 +1,57 @@
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
-if (menuButton && nav) {
-  menuButton.addEventListener("click", () => {
-    const open = nav.classList.toggle("nav-open");
-    menuButton.setAttribute("aria-expanded", String(open));
-  });
-}
-document.querySelectorAll(".flash").forEach((item) => {
-  window.setTimeout(() => item.classList.add("flash-hide"), 5000);
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuButton = document.querySelector(".menu-toggle");
+    const navigation = document.querySelector(".main-nav");
+
+    if (menuButton && navigation) {
+
+        menuButton.addEventListener("click", function () {
+            const isOpen = navigation.classList.toggle("nav-open");
+
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+
+            const icon = menuButton.querySelector(".menu-icon");
+            if (icon) {
+                icon.textContent = isOpen ? "✕" : "☰";
+            }
+        });
+
+        navigation.querySelectorAll("a").forEach(function (link) {
+            link.addEventListener("click", function () {
+                navigation.classList.remove("nav-open");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Open navigation menu");
+
+                const icon = menuButton.querySelector(".menu-icon");
+                if (icon) {
+                    icon.textContent = "☰";
+                }
+            });
+        });
+
+        window.addEventListener("resize", function () {
+            if (window.innerWidth > 700) {
+                navigation.classList.remove("nav-open");
+                menuButton.setAttribute("aria-expanded", "false");
+
+                const icon = menuButton.querySelector(".menu-icon");
+                if (icon) {
+                    icon.textContent = "☰";
+                }
+            }
+        });
+    }
+
+    // Automatically hide flash messages
+    document.querySelectorAll(".flash").forEach(function (message) {
+        setTimeout(function () {
+            message.classList.add("flash-hide");
+        }, 5000);
+    });
+
 });
