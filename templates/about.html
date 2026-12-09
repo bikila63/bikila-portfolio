@@ -1,8 +1,341 @@
+
 {% extends "base.html" %}
+
 {% block title %}About | Bikila Alemayehu{% endblock %}
+
 {% block content %}
-<section class="page-hero"><div class="container"><span class="eyebrow">ABOUT ME</span><h1>Analytical by nature.<br><span class="gradient-text">Practical by design.</span></h1><p>My background brings together computer science, teaching, banking technology and business intelligence.</p></div></section>
-<section class="section"><div class="container about-grid"><div><span class="eyebrow">MY STORY</span><h2>Technology should solve real problems.</h2><p class="body-copy">I am a Computer Science graduate of Mettu University, where I completed my degree with a 3.96 CGPA and received a gold medal. My professional journey has included university teaching and banking technology roles, with a focus on data analytics and business intelligence.</p><p class="body-copy">I enjoy working across the data lifecycle: understanding business questions, querying and preparing data, developing analytical models, building dashboards and delivering applications that make information easier to use.</p><p class="body-copy">This portfolio is a growing collection of selected work, learning and practical experiments. Project descriptions and examples should be updated with public, non-confidential details.</p><a class="button button-primary" href="{{ url_for('contact') }}">Connect with me ↗</a></div><aside class="profile-panel"><div class="profile-monogram">BD</div><h3>Bikila Alemayehu Diba</h3><p>Data Analyst · BI Developer</p><div class="profile-facts"><div><span>Education</span><strong>BSc Computer Science</strong></div><div><span>University</span><strong>Mettu University</strong></div><div><span>Graduation</span><strong>January 2021</strong></div><div><span>Location</span><strong>Ethiopia</strong></div></div></aside></div></section>
-<section class="section section-soft"><div class="container"><div class="section-heading"><div><span class="eyebrow">TOOLKIT</span><h2>Skills & technologies.</h2></div></div><div class="skills-grid"><div class="skill-group"><h3>Data & Programming</h3><div class="tag-list"><span>Python</span><span>SQL</span><span>Pandas</span><span>Data Cleaning</span><span>Statistics</span><span>Machine Learning</span></div></div><div class="skill-group"><h3>Business Intelligence</h3><div class="tag-list"><span>Power BI</span><span>Tableau</span><span>DAX</span><span>Data Modeling</span><span>ETL / ELT</span><span>Data Warehousing</span></div></div><div class="skill-group"><h3>Databases & Platforms</h3><div class="tag-list"><span>SQL Server</span><span>PostgreSQL</span><span>IBM Db2</span><span>Oracle</span><span>Flask</span><span>Git</span></div></div><div class="skill-group"><h3>Professional strengths</h3><div class="tag-list"><span>Problem Solving</span><span>Communication</span><span>Business Analysis</span><span>Documentation</span><span>Knowledge Sharing</span></div></div></div></div></section>
-<section class="section"><div class="container"><span class="eyebrow">CAREER JOURNEY</span><h2 class="timeline-title">Experience & education.</h2><div class="timeline"><div class="timeline-item"><span class="timeline-date">JUN 2024 — PRESENT</span><div><h3>Data Analyst & BI Developer</h3><p class="timeline-place">Awash Bank</p><p>Working with data analytics, business intelligence, reporting and data-driven solutions.</p></div></div><div class="timeline-item"><span class="timeline-date">AUG 2022 — JUN 2024</span><div><h3>Digital Channel Officer</h3><p class="timeline-place">Awash Bank</p><p>Supported digital banking channels and technology-related business operations.</p></div></div><div class="timeline-item"><span class="timeline-date">APR 2021 — AUG 2022</span><div><h3>Lecturer</h3><p class="timeline-place">Mettu University</p><p>Supported student learning and academic activities in computing.</p></div></div><div class="timeline-item"><span class="timeline-date">JAN 2021</span><div><h3>BSc in Computer Science · Gold Medalist</h3><p class="timeline-place">Mettu University · CGPA 3.96</p><p>Built a foundation in programming, algorithms, databases and software engineering.</p></div></div></div><p class="small-note">Review every role, date and description before publishing. Adjust wording to match your approved public CV.</p></div></section>
+
+<!-- ABOUT HERO -->
+<section class="page-hero">
+    <div class="container">
+
+        <span class="eyebrow">ABOUT ME</span>
+
+        <h1>
+            Analytical by nature.<br>
+            <span class="gradient-text">Practical by design.</span>
+        </h1>
+
+        <p>
+            My background brings together computer science, teaching,
+            banking technology and business intelligence.
+        </p>
+
+    </div>
+</section>
+
+
+<!-- MY STORY -->
+<section class="section">
+
+    <div class="container about-grid">
+
+        <div>
+
+            <span class="eyebrow">MY STORY</span>
+
+            <h2>Technology should solve real problems.</h2>
+
+            <p class="body-copy">
+                I am a Computer Science graduate of Mettu University,
+                where I completed my degree with a 3.96 CGPA and received
+                a gold medal. My professional journey has included
+                university teaching and banking technology roles,
+                with a focus on data analytics and business intelligence.
+            </p>
+
+            <p class="body-copy">
+                I enjoy working across the data lifecycle: understanding
+                business questions, querying and preparing data,
+                developing analytical models, building dashboards
+                and delivering applications that make information
+                easier to use.
+            </p>
+
+            <p class="body-copy">
+                This portfolio is a growing collection of selected work,
+                learning and practical experiments. Project descriptions
+                and examples should be updated with public,
+                non-confidential details.
+            </p>
+
+            <a class="button button-primary" href="{{ url_for('contact') }}">
+                Connect with me ↗
+            </a>
+
+        </div>
+
+
+        <!-- PROFILE CARD -->
+        <aside class="profile-panel">
+
+            <img
+                src="{{ url_for('static', filename='images/profile.jpg') }}"
+                alt="Bikila Alemayehu Diba"
+                class="about-profile-photo">
+
+            <h3>Bikila Alemayehu Diba</h3>
+
+            <p>Data Analyst · BI Developer</p>
+
+            <div class="profile-facts">
+
+                <div>
+                    <span>Education</span>
+                    <strong>BSc Computer Science</strong>
+                </div>
+
+                <div>
+                    <span>University</span>
+                    <strong>Mettu University</strong>
+                </div>
+
+                <div>
+                    <span>Graduation</span>
+                    <strong>January 2021</strong>
+                </div>
+
+                <div>
+                    <span>Academic Achievement</span>
+                    <strong>Gold Medalist</strong>
+                </div>
+
+                <div>
+                    <span>CGPA</span>
+                    <strong>3.96</strong>
+                </div>
+
+                <div>
+                    <span>Location</span>
+                    <strong>Ethiopia</strong>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS AND TECHNOLOGIES -->
+<section class="section section-soft">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <div>
+                <span class="eyebrow">TOOLKIT</span>
+                <h2>Skills & technologies.</h2>
+            </div>
+
+        </div>
+
+
+        <div class="skills-grid">
+
+            <!-- DATA AND PROGRAMMING -->
+            <div class="skill-group">
+
+                <h3>Data & Programming</h3>
+
+                <div class="tag-list">
+                    <span>Python</span>
+                    <span>SQL</span>
+                    <span>Pandas</span>
+                    <span>Data Cleaning</span>
+                    <span>Statistics</span>
+                    <span>Machine Learning</span>
+                </div>
+
+            </div>
+
+
+            <!-- BUSINESS INTELLIGENCE -->
+            <div class="skill-group">
+
+                <h3>Business Intelligence</h3>
+
+                <div class="tag-list">
+                    <span>Power BI</span>
+                    <span>Tableau</span>
+                    <span>DAX</span>
+                    <span>Data Modeling</span>
+                    <span>ETL / ELT</span>
+                    <span>Data Warehousing</span>
+                </div>
+
+            </div>
+
+
+            <!-- DATABASES -->
+            <div class="skill-group">
+
+                <h3>Databases & Platforms</h3>
+
+                <div class="tag-list">
+                    <span>SQL Server</span>
+                    <span>PostgreSQL</span>
+                    <span>IBM Db2</span>
+                    <span>Oracle</span>
+                    <span>Flask</span>
+                    <span>Git</span>
+                </div>
+
+            </div>
+
+
+            <!-- PROFESSIONAL STRENGTHS -->
+            <div class="skill-group">
+
+                <h3>Professional Strengths</h3>
+
+                <div class="tag-list">
+                    <span>Problem Solving</span>
+                    <span>Communication</span>
+                    <span>Business Analysis</span>
+                    <span>Documentation</span>
+                    <span>Knowledge Sharing</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAREER JOURNEY -->
+<section class="section">
+
+    <div class="container">
+
+        <span class="eyebrow">CAREER JOURNEY</span>
+
+        <h2 class="timeline-title">
+            Experience & education.
+        </h2>
+
+
+        <div class="timeline">
+
+
+            <!-- CURRENT POSITION -->
+            <div class="timeline-item">
+
+                <span class="timeline-date">
+                    JUN 2024 — PRESENT
+                </span>
+
+                <div>
+
+                    <h3>Data Analyst & BI Developer</h3>
+
+                    <p class="timeline-place">
+                        Awash Bank
+                    </p>
+
+                    <p>
+                        Working with data analytics, business intelligence,
+                        reporting and data-driven solutions.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PREVIOUS POSITION -->
+            <div class="timeline-item">
+
+                <span class="timeline-date">
+                    AUG 2022 — JUN 2024
+                </span>
+
+                <div>
+
+                    <h3>Digital Channel Officer</h3>
+
+                    <p class="timeline-place">
+                        Awash Bank
+                    </p>
+
+                    <p>
+                        Supported digital banking channels and
+                        technology-related business operations.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- LECTURER -->
+            <div class="timeline-item">
+
+                <span class="timeline-date">
+                    APR 2021 — AUG 2022
+                </span>
+
+                <div>
+
+                    <h3>Lecturer</h3>
+
+                    <p class="timeline-place">
+                        Mettu University
+                    </p>
+
+                    <p>
+                        Supported student learning and academic
+                        activities in computing.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- EDUCATION -->
+            <div class="timeline-item">
+
+                <span class="timeline-date">
+                    JAN 2021
+                </span>
+
+                <div>
+
+                    <h3>
+                        BSc in Computer Science · Gold Medalist
+                    </h3>
+
+                    <p class="timeline-place">
+                        Mettu University · CGPA 3.96
+                    </p>
+
+                    <p>
+                        Built a foundation in programming, algorithms,
+                        databases and software engineering.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <p class="small-note">
+            Professional experience and academic details are presented
+            for portfolio purposes. Project descriptions should contain
+            only approved public information.
+        </p>
+
+    </div>
+
+</section>
+
 {% endblock %}
