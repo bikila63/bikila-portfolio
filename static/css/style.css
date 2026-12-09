@@ -1356,33 +1356,14 @@ td small {
     text-decoration: none;
 }
 
-/* MOBILE NAVIGATION FIX */
-.menu-toggle {
-    display: none;
-    cursor: pointer;
-    background: transparent;
-    border: 1px solid #e4e9f0;
-    border-radius: 8px;
-    width: 42px;
-    height: 42px;
-    font-size: 25px;
-    color: var(--navy);
-    align-items: center;
-    justify-content: center;
-}
 
-.brand-photo {
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 2px solid var(--orange);
-    flex-shrink: 0;
-}
-
+/* Clean mobile navigation */
 @media (max-width: 700px) {
     .site-header {
-        height: 70px;
+        position: sticky;
+        top: 0;
+        z-index: 9999;
+        overflow: visible;
     }
 
     .nav-wrap {
@@ -1390,53 +1371,49 @@ td small {
         min-height: 70px;
     }
 
-    .brand {
-        font-size: 12px;
-        letter-spacing: .04em;
-        gap: 8px;
-        max-width: calc(100% - 55px);
-    }
-
-    .brand-photo {
-        width: 38px;
-        height: 38px;
-    }
-
     .menu-toggle {
-        display: flex;
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
         flex-shrink: 0;
+        position: relative;
+        z-index: 10001;
+        cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: transparent;
     }
 
     .main-nav {
-        display: none;
+        display: none !important;
         position: absolute;
-        top: 70px;
+        top: 100%;
         left: -5.55%;
-        right: -5.55%;
         width: 111.1%;
+        padding: 15px 5%;
         background: #fff;
-        padding: 20px 5%;
-        border-bottom: 1px solid var(--line);
-        box-shadow: 0 15px 25px rgba(16,29,54,.12);
         flex-direction: column;
         align-items: stretch;
         gap: 0;
-        z-index: 1000;
+        z-index: 10000;
+        box-shadow: 0 12px 25px rgba(16, 29, 54, .15);
     }
 
     .main-nav.nav-open {
-        display: flex;
+        display: flex !important;
     }
 
     .main-nav a {
         display: block;
-        padding: 13px 5px;
-        border-bottom: 1px solid #edf0f4;
+        padding: 14px 10px;
+        color: var(--navy);
+        border-bottom: 1px solid var(--line);
+        font-size: 14px;
     }
 
     .main-nav .nav-cta {
         margin-top: 12px;
         text-align: center;
-        border-bottom: 0;
     }
 }
