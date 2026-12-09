@@ -458,6 +458,26 @@ def create_app():
             subscriber_count=subscriber_count,
             latest_messages=latest_messages
         )
+    
+    # =====================================================
+    # ADMIN NEWSLETTER SUBSCRIBERS
+    # =====================================================
+
+    @app.route("/admin/subscribers")
+    @admin_required
+    def admin_subscribers():
+
+        subscribers = (
+            Subscriber.query
+            .order_by(Subscriber.subscribed_at.desc())
+            .all()
+        )
+
+        return render_template(
+            "admin_subscribers.html",
+            subscribers=subscribers,
+            subscriber_count=len(subscribers)
+        )
 
     # =====================================================
     # ADMIN PROJECT MANAGEMENT
