@@ -1,49 +1,87 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const menuButton = document.querySelector(".menu-toggle");
-    const navigation = document.querySelector(".main-nav");
+    const menuButton = document.getElementById("menu-toggle");
+    const navigation = document.getElementById("main-navigation");
 
-    if (menuButton && navigation) {
-
-        function toggleMenu() {
-            const isOpen = navigation.classList.toggle("nav-open");
-
-            menuButton.setAttribute("aria-expanded", isOpen ? "true" : "false");
-            menuButton.setAttribute(
-                "aria-label",
-                isOpen ? "Close navigation menu" : "Open navigation menu"
-            );
-
-            menuButton.textContent = isOpen ? "✕" : "☰";
-        }
-
-        menuButton.addEventListener("click", function (event) {
-            event.preventDefault();
-            event.stopPropagation();
-            toggleMenu();
-        });
-
-        navigation.querySelectorAll("a").forEach(function (link) {
-            link.addEventListener("click", function () {
-                navigation.classList.remove("nav-open");
-                menuButton.setAttribute("aria-expanded", "false");
-                menuButton.textContent = "☰";
-            });
-        });
-
-        document.addEventListener("click", function (event) {
-            if (
-                !menuButton.contains(event.target) &&
-                !navigation.contains(event.target)
-            ) {
-                navigation.classList.remove("nav-open");
-                menuButton.setAttribute("aria-expanded", "false");
-                menuButton.textContent = "☰";
-            }
-        });
+    if (!menuButton || !navigation) {
+        return;
     }
 
+    const menuIcon = menuButton.querySelector(".menu-icon");
+
+    function openMenu() {
+        navigation.classList.add("nav-open");
+
+        menuButton.setAttribute("aria-expanded", "true");
+        menuButton.setAttribute("aria-label", "Close navigation menu");
+
+        if (menuIcon) {
+            menuIcon.textContent = "✕";
+        }
+    }
+
+    function closeMenu() {
+        navigation.classList.remove("nav-open");
+
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+
+        if (menuIcon) {
+            menuIcon.textContent = "☰";
+        }
+    }
+
+    function toggleMenu() {
+        const isOpen = navigation.classList.contains("nav-open");
+
+        if (isOpen) {
+            closeMenu();
+        } else {
+            openMenu();
+        }
+    }
+
+    // Hamburger click/touch
+    menuButton.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleMenu();
+    });
+
+    // Close menu after clicking a navigation link
+    navigation.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            closeMenu();
+        });
+    });
+
+    // Close menu when clicking outside it
+    document.addEventListener("click", function (event) {
+        if (
+            navigation.classList.contains("nav-open") &&
+            !navigation.contains(event.target) &&
+            !menuButton.contains(event.target)
+        ) {
+            closeMenu();
+        }
+    });
+
+    // Close menu using Escape key
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeMenu();
+        }
+    });
+
+    // Reset navigation when switching to desktop
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 700) {
+            closeMenu();
+        }
+    });
+
+    // Automatically hide flash messages
     document.querySelectorAll(".flash").forEach(function (message) {
         setTimeout(function () {
             message.classList.add("flash-hide");
