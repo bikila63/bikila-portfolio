@@ -1642,4 +1642,81 @@ td small {
 }
 
 
+/* =========================================
+   NEWSLETTER SUBSCRIPTION
+========================================= */
+
+.newsletter-section {
+    background: #101d36;
+    color: #ffffff;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.newsletter-content {
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.newsletter-content h2 {
+    color: #ffffff;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.newsletter-content > p {
+    color: #cbd3df;
+    line-height: 1.7;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 12px;
+    margin: 28px 0 20px;
+}
+
+.newsletter-form input[type="email"] {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #526078;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.newsletter-count {
+    margin: 20px 0;
+    color: #ffffff;
+}
+
+.newsletter-count strong {
+    color: #f39a35;
+    font-size: 26px;
+    margin-right: 7px;
+}
+
+.newsletter-content small {
+    color: #aeb9ca;
+}
+
+.newsletter-message.success {
+    color: #7ee2a8;
+}
+
+.newsletter-message.error {
+    color: #ff9999;
+}
+
+@media (max-width: 600px) {
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-content h2 {
+        font-size: 26px;
+    }
+}
+
+
+
 
