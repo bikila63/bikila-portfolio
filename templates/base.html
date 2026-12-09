@@ -49,7 +49,15 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div><a class="brand footer-brand" href="{{ url_for('home') }}"><span class="brand-mark">BD</span><span>BIKILA<span class="brand-dot">.</span></span></a><p>Turning data into meaningful decisions.</p></div>
+<a class="brand" href="{{ url_for('home') }}">
+    <img
+        src="{{ url_for('static', filename='images/profile.jpg') }}"
+        alt="Bikila profile photo"
+        class="brand-photo"
+    >
+    <span>BIKILA ALEMAYEHU DIBA<span class="brand-dot">.</span></span>
+</a>
+  </span></span></a><p>Turning data into meaningful decisions.</p></div>
     <div class="footer-links">
       <a href="{{ profile.linkedin }}" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a href="{{ profile.github }}" target="_blank" rel="noopener">GitHub ↗</a>
