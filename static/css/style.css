@@ -1602,3 +1602,16 @@ td small {
     }
 }
 
+/* ABOUT PAGE PROFILE PHOTO */
+.about-profile-photo {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 4px solid var(--orange);
+    display: block;
+    margin-bottom: 22px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, .2);
+}
+
