@@ -59,9 +59,30 @@
                 non-confidential details.
             </p>
 
-            <a class="button button-primary" href="{{ url_for('contact') }}">
-                Connect with me ↗
-            </a>
+            
+<div class="hero-actions">
+
+    <a class="button button-primary" href="{{ url_for('contact') }}">
+        Connect with me ↗
+    </a>
+
+    <a
+        class="button button-outline"
+        href="{{ url_for('static', filename='files/resume.pdf') }}"
+        target="_blank"
+        rel="noopener noreferrer">
+        <span>👁</span> View My CV
+    </a>
+
+    <a
+        class="button button-outline"
+        href="{{ url_for('static', filename='files/resume.pdf') }}"
+        download="Bikila_Alemayehu_Diba_CV.pdf">
+        <span>↓</span> Download My CV
+    </a>
+
+</div>
+
 
         </div>
 
